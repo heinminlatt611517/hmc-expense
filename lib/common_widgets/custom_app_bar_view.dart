@@ -6,9 +6,10 @@ class CustomAppBarView extends StatelessWidget implements PreferredSizeWidget {
   final Color? bgColor;
   final VoidCallback? onTap;
   final VoidCallback? onTapEdit;
+  final bool? isShowBackIcon;
   final bool isShowRightIcon;
   final bool? isShowEditIcon;
-  const CustomAppBarView({super.key, required this.title,this.bgColor,this.onTap, required this.isShowRightIcon,this.isShowEditIcon,this.onTapEdit});
+  const CustomAppBarView({super.key, required this.title,this.bgColor,this.onTap, required this.isShowRightIcon,this.isShowEditIcon,this.onTapEdit,this.isShowBackIcon = false});
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +25,13 @@ class CustomAppBarView extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: Row(
         children: [
-          InkWell(
-            onTap: () {
-              Navigator.pop(context, true);
-            },
-            child: Icon(Icons.keyboard_backspace, color: Colors.white),
+          Visibility(
+            visible: isShowBackIcon != false,
+            child: InkWell(
+              onTap: () {Navigator.pop(context, true);
+              },
+              child: Icon(Icons.keyboard_backspace, color: Colors.white),
+            ),
           ),
           Spacer(),
           Text(

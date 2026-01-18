@@ -216,7 +216,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       alignment: Alignment.centerRight,
                       child: FilledButton(
                         onPressed: _openMonthDetail,
-                        child: const Text("View Table"),
+                        child: const Text("View Details"),
                       ),
                     ),
                   ],

@@ -107,4 +107,43 @@ class AppDb {
     );
     return (rows.first['total'] as num).toDouble();
   }
+
+  // ✅ NEW: delete transaction by id
+  Future<int> deleteTxn(int id) async {
+    final database = await db;
+    return database.delete(
+      'transactions',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  // ✅ NEW: update transaction (edit)
+  Future<int> updateTxn({
+    required int id,
+    required String description,
+    required double amount,
+    required String type, // income|outcome
+    String? date, // optional
+  }) async {
+    final database = await db;
+
+    final data = <String, Object?>{
+      'description': description,
+      'amount': amount,
+      'type': type,
+    };
+
+    if (date != null) {
+      data['date'] = date;
+    }
+
+    return database.update(
+      'transactions',
+      data,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
 }

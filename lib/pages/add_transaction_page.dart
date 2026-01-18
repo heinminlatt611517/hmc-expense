@@ -61,7 +61,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
     final title = "Add Transaction (${monthName(widget.month)} ${widget.year})";
 
     return Scaffold(
-      appBar: CustomAppBarView(title: title, isShowRightIcon: false,),
+      appBar: CustomAppBarView(title: title, isShowRightIcon: false,isShowBackIcon: true,),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

@@ -22,7 +22,7 @@ class _CalendarPageState extends State<CalendarPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarView(title: "Calendar History", isShowRightIcon: false,),
+      appBar: CustomAppBarView(title: "Calendar History", isShowRightIcon: false,isShowBackIcon: false,),
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: TableCalendar(
@@ -33,7 +33,6 @@ class _CalendarPageState extends State<CalendarPage> {
           headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
           onPageChanged: (d) => setState(() => focusedDay = d),
           onDaySelected: (selected, _) {
-            // Return the month user clicked
             Navigator.pop(context, DateTime(selected.year, selected.month, 1));
           },
         ),
